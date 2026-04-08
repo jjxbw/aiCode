@@ -1,0 +1,407 @@
+:root {
+  --bg: #f5efe6;
+  --surface: #c19c4c;
+  --surface-strong: #fff;
+  --ink: #1d1b18;
+  --muted: #6f675c;
+  --accent: #d96c06;
+  --accent-dark: #ad4f00;
+  --line: #eadfce;
+  --shadow: 0 18px 50px rgba(58, 38, 10, 0.12);
+  --radius-lg: 28px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --max-width: 1120px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Helvetica Neue", "PingFang SC", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(255, 211, 164, 0.65), transparent 28%),
+    linear-gradient(180deg, #fff8ee 0%, var(--bg) 100%);
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.hero,
+.container,
+.lesson-layout {
+  width: min(calc(100% - 32px), var(--max-width));
+  margin: 0 auto;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  padding: 48px 0 24px;
+}
+
+.hero__content,
+.hero__card,
+.lesson-panel,
+.lesson-sandbox,
+.lesson-note,
+.todo-shell {
+  background: rgba(255, 250, 243, 0.88);
+  border: 1px solid rgba(234, 223, 206, 0.9);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.hero__content {
+  padding: 36px;
+}
+
+.hero__card {
+  padding: 28px;
+  align-self: end;
+}
+
+.hero h1,
+.section h2,
+.lesson-panel h1,
+.todo-shell h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3vw, 3.8rem);
+  line-height: 1.05;
+}
+
+.hero__text,
+.section p,
+.lesson-panel p,
+.lesson-note li,
+.lesson-sandbox p,
+.todo-hint {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.eyebrow,
+.lesson-card__tag,
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(217, 108, 6, 0.12);
+  color: var(--accent-dark);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 14px 22px;
+  font-weight: 700;
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button--primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.button--ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+}
+
+.container {
+  padding-bottom: 48px;
+}
+
+.section {
+  padding: 26px 0;
+}
+
+.section__title {
+  margin-bottom: 18px;
+}
+
+.card-grid,
+.tips,
+.lesson-layout {
+  display: grid;
+  gap: 20px;
+}
+
+.card-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.lesson-card,
+.tip,
+.challenge,
+.widget,
+.todo-item {
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 22px;
+}
+
+.lesson-card {
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.lesson-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(217, 108, 6, 0.48);
+}
+
+.tips {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.lesson-layout {
+  grid-template-columns: 1.08fr 0.92fr;
+  padding: 28px 0 56px;
+}
+
+.lesson-panel,
+.lesson-sandbox,
+.lesson-note,
+.todo-shell {
+  padding: 28px;
+}
+
+.lesson-stack {
+  display: grid;
+  gap: 18px;
+}
+
+.lesson-nav {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+
+.code-block {
+  background: #2d241b;
+  color: #fdf3e7;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  overflow: auto;
+  line-height: 1.6;
+}
+
+.playground-box {
+  border: 2px dashed rgba(217, 108, 6, 0.45);
+  border-radius: var(--radius-sm);
+  padding: 18px;
+  background: linear-gradient(135deg, rgba(255, 244, 231, 0.8), rgba(255, 255, 255, 0.95));
+}
+
+.sample-card {
+  padding: 16px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 28px rgba(92, 67, 23, 0.09);
+}
+
+.sample-card h3,
+.widget h3,
+.challenge h3,
+.todo-header h2 {
+  margin-top: 0;
+}
+
+.profile-list,
+.task-list {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-list li,
+.task-list li {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff7ee;
+  border: 1px solid #f0e0ca;
+}
+
+.flex-demo {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.flex-demo div {
+  flex: 1;
+  min-width: 110px;
+  padding: 24px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #908f8e, #c32b2b);
+  font-weight: 700;
+}
+
+.field,
+.todo-form input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #ddcfbc;
+  background: #fffdf9;
+  font-size: 1rem;
+}
+
+.field-row,
+.todo-form {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.field-row > * {
+  flex: 1;
+}
+
+.status {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #fff3e2;
+  border: 1px solid #f5d1a7;
+  color: #8a470a;
+  font-weight: 600;
+}
+
+.bulb {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  margin: 18px auto;
+  background: #cfc8bb;
+  box-shadow: inset 0 -12px 20px rgba(0, 0, 0, 0.12);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.bulb.is-on {
+  background: #940c0c;
+  box-shadow:
+    0 0 30px rgba(255, 212, 90, 0.6),
+    0 0 90px rgba(255, 212, 90, 0.25);
+  transform: scale(1.03);
+}
+
+.counter {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin: 12px 0;
+}
+
+.todo-shell {
+  margin: 28px auto 56px;
+  width: min(calc(100% - 32px), 860px);
+}
+
+.todo-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: end;
+}
+
+.todo-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+
+.todo-filter {
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 10px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.todo-filter.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.todo-list {
+  display: grid;
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.todo-item__title {
+  font-weight: 700;
+}
+
+.todo-item__created-at {
+  display: block;
+  font-size: 0.85rem;
+  color: #9a8f83;
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+.todo-item__title.is-done {
+  text-decoration: line-through;
+  color: #9a8f83;
+}
+
+.todo-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tiny-button {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.tiny-button--danger {
+  color: #b42318;
+}
+
+@media (max-width: 880px) {
+  .hero,
+  .lesson-layout,
+  .tips,
+  .card-grid {
+    grid-template-columns: 1fr;
+  }
+}

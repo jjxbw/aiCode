@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Week 3 Node + Database</title>
+    <style>
+      :root {
+        --bg: #f3efe8;
+        --surface: rgba(255, 251, 246, 0.95);
+        --surface-strong: #fff;
+        --ink: #1d1c19;
+        --muted: #6d675d;
+        --accent: #2557a7;
+        --line: #e5dccf;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Helvetica Neue", "PingFang SC", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(179, 205, 255, 0.7), transparent 24%),
+          linear-gradient(180deg, #fffdfa 0%, var(--bg) 100%);
+      }
+      .shell {
+        width: min(calc(100% - 32px), 1080px);
+        margin: 0 auto;
+        padding: 36px 0 56px;
+      }
+      .hero,
+      .panel,
+      .task-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        box-shadow: 0 18px 50px rgba(40, 41, 58, 0.12);
+      }
+      .hero,
+      .panel {
+        padding: 28px;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 18px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 18px;
+        margin-top: 18px;
+      }
+      .eyebrow,
+      .pill {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: rgba(37, 87, 167, 0.1);
+        color: var(--accent);
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      h1, h2, h3 {
+        margin-top: 0;
+      }
+      p, li {
+        color: var(--muted);
+        line-height: 1.7;
+      }
+      .stats {
+        display: grid;
+        gap: 12px;
+      }
+      .stat-card {
+        padding: 16px;
+        border-radius: 20px;
+        background: var(--surface-strong);
+        border: 1px solid var(--line);
+      }
+      .stat-card strong {
+        display: block;
+        font-size: 2rem;
+        color: var(--ink);
+      }
+      .field,
+      textarea,
+      input,
+      button {
+        font: inherit;
+      }
+      input,
+      textarea {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 14px 16px;
+        background: #fff;
+      }
+      textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+      .form {
+        display: grid;
+        gap: 12px;
+      }
+      button {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 11px 16px;
+        background: #fff;
+        cursor: pointer;
+      }
+      .button-primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+      }
+      .task-list {
+        display: grid;
+        gap: 14px;
+        margin-top: 16px;
+      }
+      .task-card {
+        padding: 18px;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: flex-start;
+      }
+      .task-title {
+        font-weight: 800;
+        color: var(--ink);
+      }
+      .task-title.is-done {
+        color: #8b857d;
+        text-decoration: line-through;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .hint {
+        background: #eef4ff;
+        border: 1px solid #c8d9ff;
+        color: #214575;
+        border-radius: 16px;
+        padding: 14px 16px;
+      }
+      .code {
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: #1f2430;
+        color: #f7f7f7;
+        overflow: auto;
+      }
+      @media (max-width: 900px) {
+        .hero,
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">Week 3 · Node + Database</p>
+          <h1>后端任务控制台</h1>
+          <p>
+            这一页是给你看“后端真的在工作”的。你在这里点按钮，
+            实际上会触发 HTTP 请求，后端接到请求后再去操作 SQLite 数据库。
+          </p>
+          <div class="hint">
+            前端像服务员，后端像厨房，数据库像仓库。现在你终于开始摸到后厨了。
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat-card">
+            <span class="pill">总任务</span>
+            <strong id="total-count">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="pill">已完成</span>
+            <strong id="done-count">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="pill">待处理</span>
+            <strong id="todo-count">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid">
+        <section class="panel">
+          <p class="eyebrow">Create Task</p>
+          <h2>新增任务</h2>
+          <form id="task-form" class="form">
+            <input id="title-input" type="text" placeholder="比如：写出第一个 GET 接口" />
+            <textarea id="notes-input" placeholder="给这条任务写一点备注，比如你想练什么。"></textarea>
+            <button class="button-primary" type="submit">提交给后端</button>
+          </form>
+          <p id="form-message"></p>
+        </section>
+
+        <aside class="panel">
+          <p class="eyebrow">API Tips</p>
+          <h2>这页背后用到的接口</h2>
+          <div class="code">GET /api/tasks
+POST /api/tasks
+PATCH /api/tasks/:id/toggle
+DELETE /api/tasks/:id</div>
+          <p>
+            你可以把浏览器开发者工具打开，看看每次点击按钮时发出了什么请求。
+            那一刻你就不是在“使用网页”，而是在观察一套系统。
+          </p>
+        </aside>
+      </section>
+
+      <section class="panel" style="margin-top: 18px;">
+        <p class="eyebrow">Task List</p>
+        <h2>数据库里的任务</h2>
+        <div id="task-list" class="task-list"></div>
+      </section>
+    </main>
+
+    <script>
+      const taskList = document.querySelector("#task-list");
+      const totalCount = document.querySelector("#total-count");
+      const doneCount = document.querySelector("#done-count");
+      const todoCount = document.querySelector("#todo-count");
+      const form = document.querySelector("#task-form");
+      const titleInput = document.querySelector("#title-input");
+      const notesInput = document.querySelector("#notes-input");
+      const formMessage = document.querySelector("#form-message");
+
+      async function request(path, options = {}) {
+        const response = await fetch(path, {
+          headers: {
+            "Content-Type": "application/json"
+          },
+          ...options
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "请求失败");
+        }
+
+        return data;
+      }
+
+      function renderStats(summary) {
+        totalCount.textContent = String(summary.total);
+        doneCount.textContent = String(summary.done);
+        todoCount.textContent = String(summary.todo);
+      }
+
+      function renderTasks(tasks) {
+        taskList.innerHTML = "";
+
+        if (tasks.length === 0) {
+          taskList.innerHTML = "<p>数据库里还没有任务，先创建一条吧。</p>";
+          return;
+        }
+
+        tasks.forEach((task) => {
+          const card = document.createElement("article");
+          card.className = "task-card";
+
+          const left = document.createElement("div");
+          const title = document.createElement("div");
+          title.className = task.done ? "task-title is-done" : "task-title";
+          title.textContent = task.title;
+          const notes = document.createElement("p");
+          notes.textContent = task.notes || "这条任务没有备注。";
+          const created = document.createElement("p");
+          created.textContent = "创建时间：" + new Date(task.createdAt).toLocaleString();
+          left.append(title, notes, created);
+
+          const actions = document.createElement("div");
+          actions.className = "row";
+
+          const toggleButton = document.createElement("button");
+          toggleButton.textContent = task.done ? "改回待办" : "标记完成";
+          toggleButton.addEventListener("click", async () => {
+            await request("/api/tasks/" + task.id + "/toggle", {
+              method: "PATCH"
+            });
+            await loadTasks();
+          });
+
+          const deleteButton = document.createElement("button");
+          deleteButton.textContent = "删除";
+          deleteButton.addEventListener("click", async () => {
+            await request("/api/tasks/" + task.id, {
+              method: "DELETE"
+            });
+            await loadTasks();
+          });
+
+          actions.append(toggleButton, deleteButton);
+          card.append(left, actions);
+          taskList.append(card);
+        });
+      }
+
+      async function loadTasks() {
+        const data = await request("/api/tasks");
+        renderStats(data.summary);
+        renderTasks(data.tasks);
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        formMessage.textContent = "";
+
+        try {
+          await request("/api/tasks", {
+            method: "POST",
+            body: JSON.stringify({
+              title: titleInput.value,
+              notes: notesInput.value
+            })
+          });
+
+          titleInput.value = "";
+          notesInput.value = "";
+          formMessage.textContent = "任务已经成功塞进数据库了。";
+          await loadTasks();
+        } catch (error) {
+          formMessage.textContent = error.message;
+        }
+      });
+
+      loadTasks();
+    </script>
+  </body>
+</html>

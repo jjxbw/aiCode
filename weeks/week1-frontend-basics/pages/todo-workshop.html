@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo 实战工坊</title>
+    <link rel="stylesheet" href="../styles/main.css" />
+  </head>
+  <body>
+    <main class="todo-shell">
+      <span class="pill">Lesson 4</span>
+      <h1>Todo 实战工坊</h1>
+      <p class="todo-hint">
+        这关的重点不是“做一个 Todo”本身，而是体会前端最经典的闭环：
+        输入数据 -> 保存到数组 -> 渲染到页面 -> 再响应用户操作。
+      </p>
+
+      <section class="challenge">
+        <h3>你会在这里练到什么</h3>
+        <ul class="profile-list">
+          <li>表单提交</li>
+          <li>数组增删改</li>
+          <li>根据数据重新渲染页面</li>
+          <li>筛选全部 / 待办 / 已完成</li>
+        </ul>
+      </section>
+
+      <section class="challenge">
+        <form id="todo-form" class="todo-form">
+          <input id="todo-input" type="text" placeholder="输入一个今天要完成的小任务" />
+          <button class="button button--primary" type="submit">添加任务</button>
+        </form>
+
+        <div class="todo-meta">
+          <span class="pill">总任务：<strong id="total-count">0</strong></span>
+          <span class="pill">已完成：<strong id="done-count">0</strong></span>
+        </div>
+
+        <div class="lesson-nav">
+          <button class="todo-filter is-active" data-filter="all">全部</button>
+          <button class="todo-filter" data-filter="todo">待办</button>
+          <button class="todo-filter" data-filter="done">已完成</button>
+        </div>
+
+        <div id="empty-state" class="status" hidden>当前筛选条件下还没有任务，页面暂时很清闲。</div>
+        <section id="todo-list" class="todo-list"></section>
+      </section>
+
+      <section class="challenge">
+        <h3>建议你现在立刻做的 4 个升级</h3>
+        <ol class="task-list">
+          <li>给任务加创建时间</li>
+          <li>支持按 Enter 添加任务</li>
+          <li>把任务保存到 `localStorage`，刷新后不丢</li>
+          <li>支持编辑任务标题</li>
+        </ol>
+        <p>
+          你会发现，前端其实一直在干同一件事：
+          维护数据，再把数据翻译成页面。
+        </p>
+      </section>
+
+      <nav class="lesson-nav">
+        <a class="button button--ghost" href="js-adventure.html">回上一关</a>
+        <a class="button button--primary" href="../index.html">返回首页</a>
+      </nav>
+    </main>
+
+    <script src="../scripts/todo-workshop.js"></script>
+  </body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HTML 游乐场</title>
+    <link rel="stylesheet" href="../styles/main.css" />
+  </head>
+  <body>
+    <main class="lesson-layout">
+      <section class="lesson-panel">
+        <span class="pill">Lesson 1</span>
+        <h1>HTML 游乐场</h1>
+        <p>
+          HTML 是网页的骨架。你可以把它想成“给内容贴身份标签”：
+          标题说“我是标题”，段落说“我是正文”，按钮说“我是可以按的东西”。
+        </p>
+
+        <div class="challenge">
+          <h3>你先记住 3 句话</h3>
+          <ul class="profile-list">
+            <li><strong>`h1 ~ h6`</strong>：标题，像文章的章节名</li>
+            <li><strong>`p`</strong>：段落，装普通文字</li>
+            <li><strong>`a` / `button` / `input`</strong>：交互角色，各有职责</li>
+          </ul>
+        </div>
+
+        <div class="challenge">
+          <h3>一段最小网页结构</h3>
+          <pre class="code-block"><code>&lt;body&gt;
+  &lt;h1&gt;我的第一张网页&lt;/h1&gt;
+  &lt;p&gt;这是一段介绍文字。&lt;/p&gt;
+  &lt;a href="https://example.com"&gt;点我跳转&lt;/a&gt;
+&lt;/body&gt;</code></pre>
+        </div>
+
+        <div class="challenge">
+          <h3>为什么要用语义化标签？</h3>
+          <p>
+            因为浏览器、搜索引擎、屏幕阅读器都靠这些标签理解页面。
+            你不是在“摆文字”，你是在“声明内容的身份”。
+          </p>
+        </div>
+
+        <nav class="lesson-nav">
+          <a class="button button--ghost" href="../index.html">返回首页</a>
+          <a class="button button--primary" href="css-lab.html">去下一关</a>
+        </nav>
+      </section>
+
+      <section class="lesson-stack">
+        <article class="lesson-sandbox">
+          <h2>示例：个人卡片</h2>
+          <div class="playground-box">
+            <article class="sample-card">
+              <h3>JJ</h3>
+              <p>正在把前端从“玄学”学成“手艺”。</p>
+              <ul class="profile-list">
+                <li>技能：喜欢拆解复杂概念</li>
+                <li>目标：一周做出第一个前端小项目</li>
+                <li>口头禅：页面别怕坏，坏了才会修</li>
+                <li>最喜欢的网页：<a href="https://www.google.com">Google</a></li>
+              </ul>
+            </article>
+          </div>
+        </article>
+
+        <aside class="lesson-note">
+          <h2>挑战任务</h2>
+          <ol class="task-list">
+            <li>把卡片里的名字改成你自己的名字</li>
+            <li>新增一个“我最想做的网页”列表项</li>
+            <li>试着加一个链接，指向你喜欢的网站</li>
+          </ol>
+          <p>
+            练习目标不是“背标签”，而是建立直觉：
+            看到页面，你要逐渐能把它拆成标题、段落、列表、按钮这些零件。
+          </p>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>

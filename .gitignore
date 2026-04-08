@@ -1,0 +1,18 @@
+.DS_Store
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment files
+.env
+
+# Local database files
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Logs
+npm-debug.log*

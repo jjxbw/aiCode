@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JavaScript 冒险</title>
+    <link rel="stylesheet" href="../styles/main.css" />
+  </head>
+  <body>
+    <main class="lesson-layout">
+      <section class="lesson-panel">
+        <span class="pill">Lesson 3</span>
+        <h1>JavaScript 冒险</h1>
+        <p>
+          JavaScript 让网页从“海报”变成“机器”。用户点击、输入、切换、提交，
+          这些动作都要靠它接住。
+        </p>
+
+        <div class="challenge">
+          <h3>你现在最该搞懂的 5 个关键词</h3>
+          <ul class="profile-list">
+            <li><strong>变量</strong>：记住数据</li>
+            <li><strong>函数</strong>：封装动作</li>
+            <li><strong>事件</strong>：监听用户行为</li>
+            <li><strong>DOM</strong>：网页在 JS 眼里的树状结构</li>
+            <li><strong>render</strong>：数据变了，页面跟着更新</li>
+          </ul>
+        </div>
+
+        <div class="challenge">
+          <h3>一句大白话理解 DOM</h3>
+          <p>
+            DOM 就是“网页被浏览器翻译后的对象树”。你不是在和像素说话，
+            你是在和一棵由元素节点组成的树说话。
+          </p>
+        </div>
+
+        <div class="challenge">
+          <h3>这关要看的文件</h3>
+          <p>
+            重点去看
+            [js-adventure.js](/Users/djin/workspace/aiCode/codex/scripts/js-adventure.js)。
+            你会看到最经典的前端套路：
+            “先选中元素，再监听事件，再修改页面”。
+          </p>
+        </div>
+
+        <nav class="lesson-nav">
+          <a class="button button--ghost" href="css-lab.html">回上一关</a>
+          <a class="button button--primary" href="todo-workshop.html">去实战</a>
+        </nav>
+      </section>
+
+      <section class="lesson-stack">
+        <article class="lesson-sandbox">
+          <h2>互动 1：打个招呼</h2>
+          <div class="field-row">
+            <input id="nickname" class="field" placeholder="输入你的名字" />
+            <button id="greet-button" class="button button--primary">打招呼</button>
+          </div>
+          <div id="greet-result" class="status">这里会出现问候语。</div>
+        </article>
+
+        <article class="lesson-sandbox">
+          <h2>互动 2：开关灯</h2>
+          <div id="bulb" class="bulb"></div>
+          <button id="bulb-button" class="button button--primary">开灯，点亮页面</button>
+        </article>
+
+        <article class="lesson-sandbox">
+          <h2>互动 3：计数器</h2>
+          <div id="counter-value" class="counter">0</div>
+          <div class="lesson-nav">
+            <button id="minus-button" class="button button--ghost">-1</button>
+            <button id="plus-button" class="button button--primary">+1</button>
+            <button id="plus-5-button" class="button button--primary">+5</button>
+            <button id="reset-button" class="button button--ghost">重置</button>
+          </div>
+        </article>
+
+        <aside class="lesson-note">
+          <h2>挑战任务</h2>
+          <ol class="task-list">
+            <li>给计数器加一个“+5”按钮</li>
+            <li>让问候语里带上当前输入的字符长度</li>
+            <li>试着把“开关灯”改成按一次换一种颜色</li>
+          </ol>
+        </aside>
+      </section>
+    </main>
+
+    <script src="../scripts/js-adventure.js"></script>
+  </body>
+</html>

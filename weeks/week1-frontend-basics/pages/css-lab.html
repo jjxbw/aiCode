@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CSS 造型实验室</title>
+    <link rel="stylesheet" href="../styles/main.css" />
+  </head>
+  <body>
+    <main class="lesson-layout">
+      <section class="lesson-panel">
+        <span class="pill">Lesson 2</span>
+        <h1>CSS 造型实验室</h1>
+        <p>
+          如果 HTML 是毛坯房，CSS 就是装修队。它负责颜色、大小、间距、排版、布局。
+          你写前端时，大量时间都在和“看起来顺不顺眼”打交道。
+        </p>
+
+        <div class="challenge">
+          <h3>先抓住 4 个高频概念</h3>
+          <ul class="profile-list">
+            <li><strong>color / background</strong>：文字和背景</li>
+            <li><strong>margin / padding</strong>：外边距和内边距</li>
+            <li><strong>border / border-radius / box-shadow</strong>：边框、圆角、阴影</li>
+            <li><strong>display: flex</strong>：最常用的排版利器</li>
+          </ul>
+        </div>
+
+        <div class="challenge">
+          <h3>布局最重要的直觉</h3>
+          <p>
+            页面里大部分元素，本质上都在回答两个问题：
+            “我多大？”和“我站哪儿？”。
+            CSS 就是在安排这些角色站位。
+          </p>
+        </div>
+
+        <div class="challenge">
+          <h3>Flex 像什么？</h3>
+          <p>
+            像你在桌上摆 3 个饭盒。`display: flex` 让它们可以排成一行，
+            `gap` 控制间距，`justify-content` 控制分布，`align-items` 控制对齐。
+          </p>
+        </div>
+
+        <nav class="lesson-nav">
+          <a class="button button--ghost" href="html-playground.html">回上一关</a>
+          <a class="button button--primary" href="js-adventure.html">去下一关</a>
+        </nav>
+      </section>
+
+      <section class="lesson-stack">
+        <article class="lesson-sandbox">
+          <h2>示例：Flex 布局</h2>
+          <div class="playground-box">
+            <div class="flex-demo">
+              <div>导航栏</div>
+              <div>内容区</div>
+              <div>侧边栏</div>
+            </div>
+          </div>
+        </article>
+
+        <aside class="lesson-note">
+          <h2>挑战任务</h2>
+          <ol class="task-list">
+            <li>去 [main.css](/Users/djin/workspace/aiCode/codex/styles/main.css) 改一个主色变量</li>
+            <li>把示例卡片的圆角改大一点，看看气质变化</li>
+            <li>给 `.flex-demo div` 改成你喜欢的渐变色</li>
+          </ol>
+          <p>
+            真正学会 CSS 的标志，不是你会背属性，而是你开始能预测：
+            “我改这个值，页面大概会怎么变”。
+          </p>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "week4-backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "reset-db": "node src/reset-db.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
