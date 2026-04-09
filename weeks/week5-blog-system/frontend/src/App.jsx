@@ -1,0 +1,227 @@
+import React, { useEffect, useState } from "react";
+import { Link, Route, Routes, useNavigate, useParams } from "react-router-dom";
+import { SiteLayout } from "./components/SiteLayout";
+import { API_BASE_URL, createPost, fetchCategories, fetchPostBySlug, fetchPosts } from "./lib/api";
+
+function HomePage() {
+  const [posts, setPosts] = useState([]);
+  const [status, setStatus] = useState("正在向后端要文章...");
+
+  useEffect(() => {
+    fetchPosts()
+      .then((data) => {
+        setPosts(data);
+        setStatus("博客前台已经连上后端接口。");
+      })
+      .catch((error) => {
+        setStatus(`加载失败：${error.message}`);
+      });
+  }, []);
+
+  return (
+    <section className="page-grid">
+      <div className="hero-card">
+        <p className="eyebrow">Week 5 · Blog System</p>
+        <h1>个人博客系统</h1>
+        <p className="hero-text">
+          这是你的第一套“像样作品”。它不只是几个页面，而是一条完整内容链路：
+          写作、保存、读取、展示、部署。
+        </p>
+        <div className="hint-box">{status}</div>
+      </div>
+
+      <aside className="side-card">
+        <p className="eyebrow">Deploy</p>
+        <h2>当前前后端分工</h2>
+        <ul className="plain-list">
+          <li>React 负责展示博客内容</li>
+          <li>Spring Boot 负责处理文章 API</li>
+          <li>MySQL 负责保存文章和分类</li>
+          <li>Vercel 和 Railway 负责把它们带上网</li>
+        </ul>
+        <p className="tiny-text">当前 API 基地址：{API_BASE_URL}</p>
+      </aside>
+
+      <section className="panel panel--wide">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow">Posts</p>
+            <h2>最新文章</h2>
+          </div>
+          <Link className="cta-link" to="/admin">
+            去后台写文章
+          </Link>
+        </div>
+
+        <div className="post-grid">
+          {posts.map((post) => (
+            <article key={post.id} className="post-card">
+              <div className="post-meta">
+                <span>{post.categoryName}</span>
+                <span>{post.publishedAt?.slice(0, 10)}</span>
+              </div>
+              <h3>{post.title}</h3>
+              <p>{post.excerpt}</p>
+              <Link className="read-link" to={`/posts/${post.slug}`}>
+                阅读全文
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
+    </section>
+  );
+}
+
+function PostPage() {
+  const { slug } = useParams();
+  const [post, setPost] = useState(null);
+  const [status, setStatus] = useState("正在加载文章...");
+
+  useEffect(() => {
+    fetchPostBySlug(slug)
+      .then((data) => {
+        setPost(data);
+        setStatus("");
+      })
+      .catch((error) => {
+        setStatus(`加载失败：${error.message}`);
+      });
+  }, [slug]);
+
+  if (status) {
+    return <div className="panel">{status}</div>;
+  }
+
+  if (!post) {
+    return <div className="panel">这篇文章不存在。</div>;
+  }
+
+  return (
+    <article className="article-shell">
+      <p className="eyebrow">{post.categoryName}</p>
+      <h1>{post.title}</h1>
+      <p className="article-meta">
+        作者：{post.authorName} · 发布时间：{post.publishedAt?.slice(0, 10)}
+      </p>
+      <div className="article-body">
+        {post.content.split("\n").map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
+    </article>
+  );
+}
+
+function AdminPage() {
+  const navigate = useNavigate();
+  const [categories, setCategories] = useState([]);
+  const [status, setStatus] = useState("正在读取分类...");
+  const [form, setForm] = useState({
+    title: "",
+    slug: "",
+    excerpt: "",
+    content: "",
+    authorName: "DJ",
+    categoryId: ""
+  });
+
+  useEffect(() => {
+    fetchCategories()
+      .then((data) => {
+        setCategories(data);
+        setStatus("你现在可以写文章了。");
+
+        if (data.length > 0) {
+          setForm((current) => ({
+            ...current,
+            categoryId: current.categoryId || String(data[0].id)
+          }));
+        }
+      })
+      .catch((error) => {
+        setStatus(`分类加载失败：${error.message}`);
+      });
+  }, []);
+
+  function updateField(field, value) {
+    setForm((current) => ({
+      ...current,
+      [field]: value
+    }));
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+
+    try {
+      const created = await createPost({
+        ...form,
+        categoryId: Number(form.categoryId)
+      });
+      setStatus("文章已保存进数据库。博客像小报社一样开始运转了。");
+      navigate(`/posts/${created.slug}`);
+    } catch (error) {
+      setStatus(`保存失败：${error.message}`);
+    }
+  }
+
+  return (
+    <section className="panel">
+      <p className="eyebrow">Admin</p>
+      <h1>博客后台</h1>
+      <p className="tiny-text">{status}</p>
+      <form className="editor-form" onSubmit={handleSubmit}>
+        <input
+          value={form.title}
+          onChange={(event) => updateField("title", event.target.value)}
+          placeholder="文章标题"
+        />
+        <input
+          value={form.slug}
+          onChange={(event) => updateField("slug", event.target.value)}
+          placeholder="文章 slug，比如 spring-boot-blog"
+        />
+        <input
+          value={form.authorName}
+          onChange={(event) => updateField("authorName", event.target.value)}
+          placeholder="作者名"
+        />
+        <select
+          value={form.categoryId}
+          onChange={(event) => updateField("categoryId", event.target.value)}
+        >
+          {categories.map((category) => (
+            <option key={category.id} value={category.id}>
+              {category.name}
+            </option>
+          ))}
+        </select>
+        <textarea
+          value={form.excerpt}
+          onChange={(event) => updateField("excerpt", event.target.value)}
+          placeholder="文章摘要"
+        />
+        <textarea
+          className="content-editor"
+          value={form.content}
+          onChange={(event) => updateField("content", event.target.value)}
+          placeholder="正文内容，先用纯文本写就够了。"
+        />
+        <button type="submit">发布文章</button>
+      </form>
+    </section>
+  );
+}
+
+export default function App() {
+  return (
+    <SiteLayout>
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/posts/:slug" element={<PostPage />} />
+        <Route path="/admin" element={<AdminPage />} />
+      </Routes>
+    </SiteLayout>
+  );
+}

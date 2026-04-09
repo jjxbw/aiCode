@@ -8,6 +8,7 @@
 - `weeks/week2-react-basics`：React 基础
 - `weeks/week3-node-database`：Node + 数据库
 - `weeks/week4-integration-deployment`：联调 + 部署
+- `weeks/week5-blog-system`：个人博客系统
 
 ## 当前学习顺序
 
@@ -15,6 +16,7 @@
 2. 第 2 周：开始 React
 3. 第 3 周：Node + 数据库
 4. 第 4 周：联调 + 部署
+5. 第 5 周：个人博客系统
 
 ## 如何使用
 
@@ -79,6 +81,26 @@ npm run dev
 ```
 
 然后打开前端启动后显示的本地地址。
+
+### 第 5 周
+
+后端：
+
+```bash
+cd weeks/week5-blog-system/backend
+cp .env.example .env
+```
+
+配置好本地 MySQL 后，用 Maven 或 IDE 启动 Spring Boot。
+
+前端：
+
+```bash
+cd weeks/week5-blog-system/frontend
+cp .env.example .env
+npm install
+npm run dev
+```
 
 ## 学习原则
 
