@@ -18,6 +18,8 @@
 - 搭一个博客首页
 - 展示文章列表和文章详情
 - 做一个简单的后台写文章页面
+- 用户注册与登录
+- 私人日记编写与查看
 - 用 Spring Boot 提供文章 API
 - 用 MySQL 存文章和分类
 - 为 Vercel 和 Railway 准备部署配置
@@ -42,6 +44,7 @@
 - API 设计
 - 数据存储
 - 部署链路
+- 用户身份
 
 ## 本地开发顺序
 
@@ -113,6 +116,8 @@ npm run dev
 - 文章列表页
 - 文章详情页
 - 简易博客管理页
+- 用户注册 / 登录接口
+- 用户个人日记接口
 - 文章 API
 - 分类 API
 - 跨域配置
@@ -159,6 +164,40 @@ CREATE DATABASE aicode_blog CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 ```
 
 然后导入这两份脚本。
+
+## 新增的用户与日记系统
+
+现在项目已经补上了两套新能力：
+
+- 用户系统：注册、登录、获取当前用户
+- 日记系统：写日记、查看自己的日记
+
+对应表结构是：
+
+- `users`
+- `user_sessions`
+- `diary_entries`
+
+你可以把它想成：
+
+- `users`：谁在用系统
+- `user_sessions`：谁现在处于登录状态
+- `diary_entries`：这个人写过什么
+
+当前版本里，用户通过 token 会话访问自己的日记。
+
+## 新增接口
+
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `GET /api/auth/me`
+- `GET /api/diaries`
+- `POST /api/diaries`
+
+这套接口的目标很直接：
+
+- 先确认“你是谁”
+- 再确认“哪些内容属于你”
 
 ## 官方部署参考
 

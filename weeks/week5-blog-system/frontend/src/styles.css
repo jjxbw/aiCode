@@ -70,11 +70,22 @@ a {
 .nav {
   display: flex;
   gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
 }
 
 .nav a.active {
   color: var(--accent);
   font-weight: 700;
+}
+
+.nav-button,
+.ghost-button {
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  padding: 10px 14px;
+  cursor: pointer;
 }
 
 .content {
@@ -195,6 +206,22 @@ span {
 .editor-form {
   display: grid;
   gap: 12px;
+}
+
+.auth-panel {
+  max-width: 720px;
+}
+
+.diary-list {
+  display: grid;
+  gap: 12px;
+}
+
+.diary-card {
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
 }
 
 input,

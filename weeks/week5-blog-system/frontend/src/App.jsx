@@ -1,7 +1,21 @@
 import React, { useEffect, useState } from "react";
 import { Link, Route, Routes, useNavigate, useParams } from "react-router-dom";
 import { SiteLayout } from "./components/SiteLayout";
-import { API_BASE_URL, createPost, fetchCategories, fetchPostBySlug, fetchPosts } from "./lib/api";
+import {
+  API_BASE_URL,
+  clearAuthToken,
+  createDiary,
+  createPost,
+  fetchCategories,
+  fetchCurrentUser,
+  fetchMyDiaries,
+  fetchPostBySlug,
+  fetchPosts,
+  hasAuthToken,
+  login,
+  register,
+  saveAuthToken
+} from "./lib/api";
 
 function HomePage() {
   const [posts, setPosts] = useState([]);
@@ -214,13 +228,204 @@ function AdminPage() {
   );
 }
 
-export default function App() {
+function AuthPage({ currentUser, onAuthSuccess }) {
+  const navigate = useNavigate();
+  const [mode, setMode] = useState("login");
+  const [status, setStatus] = useState("欢迎回来，先登录再写下你的日记。");
+  const [form, setForm] = useState({
+    username: "",
+    email: "",
+    password: ""
+  });
+
+  useEffect(() => {
+    if (currentUser) {
+      navigate("/diary");
+    }
+  }, [currentUser, navigate]);
+
+  function updateField(field, value) {
+    setForm((current) => ({
+      ...current,
+      [field]: value
+    }));
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+
+    try {
+      const result = mode === "login"
+        ? await login({
+            email: form.email,
+            password: form.password
+          })
+        : await register(form);
+
+      saveAuthToken(result.token);
+      onAuthSuccess(result.user);
+      setStatus(mode === "login" ? "登录成功。" : "注册成功，欢迎来到你的私人写作角落。");
+      navigate("/diary");
+    } catch (error) {
+      setStatus(error.message);
+    }
+  }
+
   return (
-    <SiteLayout>
+    <section className="panel auth-panel">
+      <div className="section-head">
+        <div>
+          <p className="eyebrow">Auth</p>
+          <h1>{mode === "login" ? "登录" : "注册"}</h1>
+        </div>
+        <button
+          className="ghost-button"
+          onClick={() => setMode(mode === "login" ? "register" : "login")}
+          type="button"
+        >
+          {mode === "login" ? "去注册" : "去登录"}
+        </button>
+      </div>
+      <p className="tiny-text">{status}</p>
+      <form className="editor-form" onSubmit={handleSubmit}>
+        {mode === "register" ? (
+          <input
+            value={form.username}
+            onChange={(event) => updateField("username", event.target.value)}
+            placeholder="用户名"
+          />
+        ) : null}
+        <input
+          value={form.email}
+          onChange={(event) => updateField("email", event.target.value)}
+          placeholder="邮箱"
+        />
+        <input
+          type="password"
+          value={form.password}
+          onChange={(event) => updateField("password", event.target.value)}
+          placeholder="密码，至少 6 位"
+        />
+        <button type="submit">{mode === "login" ? "登录" : "注册"}</button>
+      </form>
+    </section>
+  );
+}
+
+function DiaryPage({ currentUser }) {
+  const navigate = useNavigate();
+  const [status, setStatus] = useState("正在读取你的日记...");
+  const [diaries, setDiaries] = useState([]);
+  const [form, setForm] = useState({
+    title: "",
+    content: ""
+  });
+
+  async function loadDiaries() {
+    try {
+      const data = await fetchMyDiaries();
+      setDiaries(data);
+      setStatus(data.length > 0 ? "这是只属于你的日记列表。" : "你还没有写过日记。");
+    } catch (error) {
+      setStatus(error.message);
+    }
+  }
+
+  useEffect(() => {
+    if (!currentUser) {
+      navigate("/auth");
+      return;
+    }
+
+    loadDiaries();
+  }, [currentUser, navigate]);
+
+  function updateField(field, value) {
+    setForm((current) => ({
+      ...current,
+      [field]: value
+    }));
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+
+    try {
+      await createDiary(form);
+      setForm({ title: "", content: "" });
+      setStatus("新的日记已经被好好收进你的私人抽屉。");
+      await loadDiaries();
+    } catch (error) {
+      setStatus(error.message);
+    }
+  }
+
+  return (
+    <section className="page-grid">
+      <section className="panel">
+        <p className="eyebrow">Diary</p>
+        <h1>{currentUser ? `${currentUser.username} 的日记本` : "我的日记"}</h1>
+        <p className="tiny-text">{status}</p>
+        <form className="editor-form" onSubmit={handleSubmit}>
+          <input
+            value={form.title}
+            onChange={(event) => updateField("title", event.target.value)}
+            placeholder="今天这篇日记想取什么标题"
+          />
+          <textarea
+            className="content-editor"
+            value={form.content}
+            onChange={(event) => updateField("content", event.target.value)}
+            placeholder="写下今天的想法、情绪、灵感或者流水账。"
+          />
+          <button type="submit">保存日记</button>
+        </form>
+      </section>
+
+      <aside className="panel">
+        <p className="eyebrow">My Entries</p>
+        <h2>只属于你的内容</h2>
+        <div className="diary-list">
+          {diaries.map((entry) => (
+            <article key={entry.id} className="diary-card">
+              <h3>{entry.title}</h3>
+              <p>{entry.content}</p>
+              <p className="tiny-text">创建时间：{entry.createdAt?.replace("T", " ").slice(0, 16)}</p>
+            </article>
+          ))}
+        </div>
+      </aside>
+    </section>
+  );
+}
+
+export default function App() {
+  const [currentUser, setCurrentUser] = useState(null);
+
+  useEffect(() => {
+    if (!hasAuthToken()) {
+      setCurrentUser(null);
+      return;
+    }
+
+    fetchCurrentUser()
+      .then((user) => setCurrentUser(user))
+      .catch(() => setCurrentUser(null));
+  }, []);
+
+  function handleLogout() {
+    clearAuthToken();
+    setCurrentUser(null);
+  }
+
+  return (
+    <SiteLayout currentUser={currentUser} onLogout={handleLogout}>
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/posts/:slug" element={<PostPage />} />
         <Route path="/admin" element={<AdminPage />} />
+        <Route path="/auth" element={<AuthPage currentUser={currentUser} onAuthSuccess={setCurrentUser} />} />
+        <Route path="/diary" element={<DiaryPage currentUser={currentUser} />} />
       </Routes>
     </SiteLayout>
   );
